@@ -14,7 +14,7 @@ Aura 侧（aura/pd.aura 的 llm-judge 方法）每轮调用一次：
 提供方（LLM_JUDGE_PROVIDER）：
   mock     确定性、离线：选 incumbent 的最大瓶颈阶段，取一步邻居。只用于打通管线，不代表 LLM。
   以下均为 OpenAI 兼容接口（POST <base>/chat/completions），key 只从环境变量读取，base/model 可用环境变量覆盖：
-  minimax   MINIMAX_API_KEY；MINIMAX_BASE_URL 默认 https://api.minimaxi.com/v1；MINIMAX_MODEL 默认 MiniMax-M3.1-Flash
+  minimax   MINIMAX_API_KEY；MINIMAX_BASE_URL 默认 https://api.minimaxi.com/v1；MINIMAX_MODEL 默认 MiniMax-M4
   glm       GLM_API_KEY（智谱 GLM Coding Plan）；GLM_BASE_URL 默认 https://open.bigmodel.cn/api/coding/paas/v4；GLM_MODEL 默认 glm-5.3-flash
   deepseek  DEEPSEEK_API_KEY；DEEPSEEK_BASE_URL 默认 https://api.deepseek.com；DEEPSEEK_MODEL 默认 deepseek-flash
 新增提供方：在 PROVIDERS 里加一项（OpenAI 兼容的只需 base_url / key 环境变量名 / 模型名）。
@@ -26,7 +26,7 @@ import argparse, hashlib, json, os, re, sys, time, urllib.request
 STAGES = ["FP", "PL", "CTS", "GR"]
 PROVIDERS = {
     "minimax": {"kind": "openai", "base_url_env": "MINIMAX_BASE_URL", "base_url": "https://api.minimaxi.com/v1",
-                "key_env": "MINIMAX_API_KEY", "model_env": "MINIMAX_MODEL", "model": "MiniMax-M3.1-Flash"},
+                "key_env": "MINIMAX_API_KEY", "model_env": "MINIMAX_MODEL", "model": "MiniMax-M4"},
     "glm": {"kind": "openai", "base_url_env": "GLM_BASE_URL", "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
             "key_env": "GLM_API_KEY", "model_env": "GLM_MODEL", "model": "glm-5.3-flash",
             "extra": {"thinking": {"type": "disabled"}}},

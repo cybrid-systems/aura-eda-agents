@@ -20,7 +20,7 @@ tools/llm_judge.py select --dir RUN_DIR --space SPACE_JSON --nodes "id:parent:b:
 | `LLM_JUDGE_PROVIDER` | 说明 |
 |---|---|
 | `mock`（默认） | 确定性、离线：选 incumbent 的最大 gap 阶段，取一步邻居。只用来打通管线，**不是 LLM** |
-| `minimax` | MiniMax。key `MINIMAX_API_KEY`；模型 `MINIMAX_MODEL`，默认 `MiniMax-M3.1-Flash`；地址 `MINIMAX_BASE_URL`，默认 `https://api.minimaxi.com/v1` |
+| `minimax` | MiniMax。key `MINIMAX_API_KEY`；模型 `MINIMAX_MODEL`，默认 `MiniMax-M4`；地址 `MINIMAX_BASE_URL`，默认 `https://api.minimaxi.com/v1` |
 | `glm` | 智谱 GLM Coding Plan。key `GLM_API_KEY`；模型 `GLM_MODEL`，默认 `glm-5.3-flash`；地址 `GLM_BASE_URL`，默认 `https://open.bigmodel.cn/api/coding/paas/v4` |
 | `deepseek` | DeepSeek。key `DEEPSEEK_API_KEY`；模型 `DEEPSEEK_MODEL`，默认 `deepseek-flash`；地址 `DEEPSEEK_BASE_URL`，默认 `https://api.deepseek.com` |
 
